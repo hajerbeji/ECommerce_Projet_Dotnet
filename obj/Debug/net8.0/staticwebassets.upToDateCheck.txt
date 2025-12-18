@@ -1,0 +1,122 @@
+wwwroot\pdf\Think and Grow Stronger.pdf
+wwwroot\pdf\The Silent Horizon.pdf
+wwwroot\pdf\The Power of Discipline.pdf
+wwwroot\pdf\The Mindset Revolution.pdf
+wwwroot\pdf\The Lost Kingdom.pdf
+wwwroot\pdf\Shadows of the Past.pdf
+wwwroot\pdf\React Essentials.pdf
+wwwroot\pdf\Python for Beginners.pdf
+wwwroot\pdf\Penetration Testing Guide.pdf
+wwwroot\pdf\Node.js Practical Guide.pdf
+wwwroot\pdf\Neural Networks Explained.pdf
+wwwroot\pdf\Network Security Fundamentals.pdf
+wwwroot\pdf\Mastering C# and DotNET Core.pdf
+wwwroot\pdf\Introduction to Machine Learning.pdf
+wwwroot\pdf\HTML & CSS Complete Course.pdf
+wwwroot\pdf\Habits for Success.pdf
+wwwroot\pdf\Full-Stack Web Development Handbook.pdf
+wwwroot\pdf\Ethical Hacking Techniques.pdf
+wwwroot\pdf\Emotional Intelligence Mastery.pdf
+wwwroot\pdf\Echoes of the Night.pdf
+wwwroot\pdf\Defensive Security Handbook.pdf
+wwwroot\pdf\Deep Learning Fundamentals.pdf
+wwwroot\pdf\Data Science with Python.pdf
+wwwroot\pdf\Cybersecurity for Beginners.pdf
+wwwroot\pdf\Clean Code Practices.pdf
+wwwroot\pdf\ASP.NET Core Web Development Guide.pdf
+wwwroot\pdf\Angular for Web Developers.pdf
+wwwroot\pdf\Algorithms & Data Structures Simplified.pdf
+wwwroot\pdf\AI for Everyone.pdf
+wwwroot\pdf\A Journey Through Time.pdf
+wwwroot\lib\jquery\LICENSE.txt
+wwwroot\lib\jquery\dist\jquery.slim.min.map
+wwwroot\lib\jquery\dist\jquery.slim.min.js
+wwwroot\lib\jquery\dist\jquery.slim.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\js\site.js
+wwwroot\images\Think and Grow Stronger.jpg
+wwwroot\images\The Silent Horizon.jpg
+wwwroot\images\The Power of Discipline.jpg
+wwwroot\images\The Mindset Revolution.jpg
+wwwroot\images\The Lost Kingdom.jpg
+wwwroot\images\Shadows of the Past.jpg
+wwwroot\images\React Essentials.jpg
+wwwroot\images\Python for Beginners.jpg
+wwwroot\images\Penetration Testing Guide.jpg
+wwwroot\images\Node.js Practical Guide.jpg
+wwwroot\images\Neural Networks Explained.jpg
+wwwroot\images\Network Security Fundamentals.jpg
+wwwroot\images\Mastering C# and DotNET Core.jpg
+wwwroot\images\Introduction to Machine Learning.jpg
+wwwroot\images\HTML & CSS Complete Course.jpg
+wwwroot\images\Habits for Success.jpg
+wwwroot\images\Full-Stack Web Development Handbook.jpg
+wwwroot\images\Ethical Hacking Techniques.jpg
+wwwroot\images\Emotional Intelligence Mastery.jpg
+wwwroot\images\Defensive Security Handbook.jpg
+wwwroot\images\Deep Learning Fundamentals.jpg
+wwwroot\images\Data Science with Python.jpg
+wwwroot\images\Cybersecurity for Beginners.jpg
+wwwroot\images\Clean Code Practices.jpg
+wwwroot\images\ASP.NET Core Web Development Guide.jpg
+wwwroot\images\Angular for Web Developers.jpg
+wwwroot\images\Algorithms & Data Structures Simplified.jpg
+wwwroot\images\AI for Everyone.jpg
+wwwroot\images\A Journey Through Time.jpg
+wwwroot\favicon.ico
+wwwroot\css\site.css

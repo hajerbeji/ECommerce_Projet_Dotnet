@@ -1,0 +1,103 @@
+﻿@model ECommerceProject.Models.Produit
+
+@{
+    ViewData["Title"] = "Créer un Produit";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        <a href="@Url.Action("ListeProduits")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i> Annuler
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Détails du Nouveau Livre</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateProduit" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <!-- Product Info -->
+                        <div class="mb-3">
+                            <label asp-for="NomProduit" class="form-label fw-bold">Titre</label>
+                            <input asp-for="NomProduit" class="form-control" placeholder="Titre du livre" />
+                            <span asp-validation-for="NomProduit" class="text-danger"></span>
+                        </div>
+                        
+                         <div class="row g-3 mb-3">
+                             <div class="col-md-6">
+                                <label asp-for="IdCategorie" class="form-label fw-bold">Catégorie</label>
+                                <select asp-for="IdCategorie" class="form-control" asp-items="ViewBag.Categories"></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PrixProduit" class="form-label fw-bold">Prix de Base (€)</label>
+                                <input asp-for="PrixProduit" class="form-control" type="number" step="0.01" />
+                                <span asp-validation-for="PrixProduit" class="text-danger"></span>
+                            </div>
+                         </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="DescriptionProduit" class="form-label fw-bold">Description</label>
+                            <textarea asp-for="DescriptionProduit" class="form-control" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ImageURL" class="form-label fw-bold">Nom Image (ex: cover.jpg)</label>
+                            <input asp-for="ImageURL" class="form-control" />
+                        </div>
+
+                        <hr class="my-4" />
+                        
+                        <!-- Initial Format -->
+                        <h6 class="fw-bold mb-3 text-secondary">Format Initial</h6>
+                        <div class="p-3 bg-light rounded">
+                            <div class="mb-3">
+                                <label class="form-label small text-muted text-uppercase fw-bold">Type de Format</label>
+                                <select name="type" class="form-select" id="TypeProduit">
+                                    <option value="Physique">Livre Papier (Physique)</option>
+                                    <option value="PDF">E-Book (PDF)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3" id="FileSection" style="display:none;">
+                                <label class="form-label small text-muted text-uppercase fw-bold">Fichier PDF</label>
+                                <input type="file" name="pdfFile" class="form-control" accept=".pdf" />
+                            </div>
+
+                            <div class="mb-3" id="StockSection">
+                                <label class="form-label small text-muted text-uppercase fw-bold">Stock Initial</label>
+                                <input name="stock" class="form-control" type="number" value="10" />
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                                <i class="fas fa-check me-2"></i> Créer le Livre
+                            </button>
+                        </div>
+                    </form>
+
+                    <script>
+                        document.getElementById('TypeProduit').addEventListener('change', function() {
+                            var type = this.value;
+                            var fileSec = document.getElementById('FileSection');
+                            var stockSec = document.getElementById('StockSection');
+                            if(type === 'PDF') {
+                                fileSec.style.display = 'block';
+                                stockSec.style.display = 'none';
+                            } else {
+                                fileSec.style.display = 'none';
+                                stockSec.style.display = 'block';
+                            }
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

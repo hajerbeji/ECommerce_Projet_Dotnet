@@ -1,0 +1,72 @@
+﻿@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Créer un compte";
+    ViewData["HideFooter"] = true;
+}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 p-4">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-primary">Créer un compte</h2>
+                    <p class="text-muted">Rejoignez Bookify et accédez à des milliers de livres.</p>
+                </div>
+
+                <form asp-action="Register" method="post">
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ContainsKey(string.Empty) && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                {
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                }
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-floating">
+                                <input asp-for="NomUtilisateur" class="form-control" placeholder="Nom" />
+                                <label asp-for="NomUtilisateur">Nom</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="form-floating">
+                                <input asp-for="PrenomUtilisateur" class="form-control" placeholder="Prénom" />
+                                <label asp-for="PrenomUtilisateur">Prénom</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Email" type="email" class="form-control" placeholder="Email" />
+                        <label asp-for="Email">Adresse Email</label>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-floating">
+                                <input asp-for="MotDePasse" type="password" class="form-control" placeholder="Mot de passe" />
+                                <label asp-for="MotDePasse">Mot de passe</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="form-floating">
+                                <input asp-for="ConfirmMotDePasse" type="password" class="form-control" placeholder="Confirmer" />
+                                <label asp-for="ConfirmMotDePasse">Confirmer</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
+                        <i class="fas fa-user-plus me-2"></i> Créer mon compte
+                    </button>
+                </form>
+
+                <hr class="my-4 text-muted opacity-25" />
+
+                <p class="text-center mb-0">
+                    Vous avez déjà un compte?
+                    <a asp-action="Login" class="text-primary fw-bold text-decoration-none">Se connecter</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

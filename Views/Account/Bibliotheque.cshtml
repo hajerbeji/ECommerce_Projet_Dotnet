@@ -1,0 +1,76 @@
+@model IEnumerable<ECommerceProject.Models.Produit>
+
+@{
+    ViewData["Title"] = "Ma Bibliothèque Numérique";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="fas fa-tablet-alt text-primary me-2"></i> Ma Bibliothèque</h2>
+            <p class="text-muted mb-0">Vos livres numériques achetés et disponibles.</p>
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
+            <i class="fas fa-plus me-2"></i> Acheter d'autres livres
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="mb-4 text-muted opacity-25">
+                    <i class="fas fa-book-reader fa-4x"></i>
+                </div>
+                <h4 class="text-muted fw-normal">Votre bibliothèque est vide.</h4>
+                <p class="text-muted">Achetez des livres au format PDF pour les retrouver ici.</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+                    Voir le catalogue
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var book in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm hover-card overflow-hidden">
+                        <div class="row g-0 h-100">
+                            <div class="col-4">
+                                <img src="~/images/@book.ImageURL" 
+                                     class="img-fluid h-100 w-100" 
+                                     style="object-fit: cover;" 
+                                     alt="@book.NomProduit"
+                                     onerror="this.src='https://placehold.co/200x300?text=No+Cover'">
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body h-100 d-flex flex-column p-3">
+                                    <h6 class="card-title fw-bold text-truncate-2 mb-2" title="@book.NomProduit">
+                                        @book.NomProduit
+                                    </h6>
+                                    
+                                    <div class="mb-3">
+                                        <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill">
+                                            <i class="fas fa-file-pdf me-1"></i> PDF
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="mt-auto">
+                                        <a asp-action="DownloadPdf" asp-route-id="@book.IdProduit" class="btn btn-primary btn-sm w-100 mb-2">
+                                            <i class="fas fa-download me-2"></i> Télécharger
+                                        </a>
+                                        <a asp-action="ViewPdf" asp-route-id="@book.IdProduit" target="_blank" class="btn btn-outline-secondary btn-sm w-100">
+                                            <i class="fas fa-eye me-2"></i> Voir PDF
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

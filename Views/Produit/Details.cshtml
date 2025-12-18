@@ -1,0 +1,180 @@
+﻿@model ECommerceProject.Models.Produit
+
+@{
+    ViewData["Title"] = Model.NomProduit;
+    var userType = Context.Session.GetString("TypeUtilisateur");
+    var formats = Model.Formats.ToList();
+    var hasFormats = formats.Any();
+    var minPrice = hasFormats ? (Model.PrixProduit + formats.Min(f => f.PrixSupplementaire)) : Model.PrixProduit;
+}
+
+<div class="container-fluid p-0" style="height: calc(100vh - 76px); min-height: 600px; overflow: hidden;">
+    <div class="row g-0 h-100">
+        <!-- Left Column: Product Image -->
+        <div class="col-lg-5 col-md-6 bg-light d-flex align-items-center justify-content-center position-relative h-100">
+             @if (!string.IsNullOrEmpty(Model.ImageURL))
+            {
+                <div class="p-4 h-100 w-100 d-flex align-items-center justify-content-center">
+                    <img src="~/images/@Model.ImageURL" 
+                         class="shadow-lg rounded" 
+                         alt="@Model.NomProduit"
+                         style="max-height: 80%; max-width: 80%; object-fit: contain; transition: transform 0.3s;"
+                         onerror="this.src='https://placehold.co/400x600?text=No+Image';"/>
+                </div>
+            }
+            else
+            {
+                <div class="text-muted d-flex flex-column align-items-center">
+                    <i class="fas fa-image fa-4x mb-3 opacity-25"></i>
+                    <span>Aucune image</span>
+                </div>
+            }
+             <!-- Back Button Absolute -->
+            <a href="@Url.Action("Index", "Home")" class="btn btn-light rounded-circle shadow position-absolute start-0 top-0 m-4" title="Retour">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+
+        <!-- Right Column: Details -->
+        <div class="col-lg-7 col-md-6 h-100 overflow-auto">
+            <div class="d-flex flex-column h-100 p-5">
+                
+                <div class="mb-3">
+                    <span class="badge bg-secondary text-uppercase ls-1">@Model.Categorie?.NomCategorie</span>
+                </div>
+
+                <h1 class="display-5 fw-bold mb-2">@Model.NomProduit</h1>
+                
+                 <!-- Dynamic Price Display -->
+                 <div class="mb-4">
+                     <span class="h2 text-primary fw-bold" id="displayPrice">@minPrice.ToString("F2") €</span>
+                     <small class="text-muted d-block" id="priceLabel">Prix de base</small>
+                 </div>
+
+                <!-- Description -->
+                <div class="mb-4 flex-grow-1">
+                    <p class="lead text-muted" style="font-size: 1.1rem; line-height: 1.6;">
+                        @(Model.DescriptionProduit ?? "Aucune description disponible.")
+                    </p>
+                </div>
+
+                <!-- Format Selection & Purchase -->
+                <div class="card border-0 shadow-sm bg-light mb-auto">
+                    <div class="card-body p-4">
+                        <form asp-controller="Produit" asp-action="AddToCart" method="post" id="addToCartForm">
+                            <input type="hidden" name="produitId" value="@Model.IdProduit" />
+                            
+                            @if (hasFormats)
+                            {
+                                <label class="form-label fw-bold mb-3">Choisir le format :</label>
+                                <div class="d-flex gap-3 mb-4">
+                                    @foreach (var fmt in formats)
+                                    {
+                                        var totalPrice = Model.PrixProduit + fmt.PrixSupplementaire;
+                                        <div class="position-relative">
+                                            <input type="radio" class="btn-check format-selector" 
+                                                   name="formatId" 
+                                                   id="fmt_@fmt.IdFormat" 
+                                                   value="@fmt.IdFormat" 
+                                                   autocomplete="off"
+                                                   data-type="@fmt.TypeFormat"
+                                                   data-price="@totalPrice"
+                                                   data-stock="@fmt.Stock"
+                                                   @(fmt == formats.First() ? "checked" : "")>
+                                            <label class="btn btn-outline-primary d-flex flex-column align-items-start p-3" for="fmt_@fmt.IdFormat" style="width: 150px;">
+                                                <span class="fw-bold"><i class="fas @(fmt.TypeFormat == "PDF" ? "fa-file-pdf" : "fa-book") me-2"></i>@fmt.TypeFormat</span>
+                                                <span class="small mt-1 text-muted">@totalPrice.ToString("F2") €</span>
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">Aucun format disponible pour ce livre.</div>
+                            }
+
+                            <!-- Quantity & Action -->
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-bold text-muted">Quantité</label>
+                                    <input type="number" class="form-control" name="quantite" id="quantiteInput" value="1" min="1" max="99">
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label small fw-bold text-transparent">Action</label>
+                                    <button type="submit" class="btn btn-success w-100 py-2 shadow-sm" id="btnSubmit">
+                                        <i class="fas fa-cart-plus me-2"></i> Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-2 text-danger small collapse" id="stockError">Rupture de stock pour ce format.</div>
+                             <div class="mt-2 text-info small collapse" id="pdfInfo">Pour le format PDF, la quantité est limitée à 1.</div>
+
+                        </form>
+                    </div>
+                </div>
+                
+                 @if (userType == "Admin")
+                {
+                    <div class="mt-3 text-end">
+                        <a href="@Url.Action("EditProduit", "Admin", new { id = Model.IdProduit })" class="text-muted small">
+                            <i class="fas fa-cog me-1"></i> Gérer formats
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const radios = document.querySelectorAll('.format-selector');
+        const priceDisplay = document.getElementById('displayPrice');
+        const qtyInput = document.getElementById('quantiteInput');
+        const stockError = document.getElementById('stockError');
+        const pdfInfo = document.getElementById('pdfInfo');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        function updateState() {
+            const selected = document.querySelector('.format-selector:checked');
+            if (!selected) return;
+
+            const type = selected.getAttribute('data-type');
+            const price = parseFloat(selected.getAttribute('data-price')).toFixed(2);
+            const stock = parseInt(selected.getAttribute('data-stock'));
+
+            // Update Price
+            priceDisplay.innerText = price + " €";
+
+            // Update Rules based on Type
+            if (type === 'PDF') {
+                qtyInput.value = 1;
+                qtyInput.setAttribute('readonly', true);
+                 pdfInfo.classList.add('show');
+            } else {
+                qtyInput.removeAttribute('readonly');
+                 pdfInfo.classList.remove('show');
+            }
+
+            // Check Stock (Physical only really matters, but good generic check)
+            if (type !== 'PDF' && stock <= 0) {
+                stockError.classList.add('show');
+                btnSubmit.disabled = true;
+                btnSubmit.innerText = "Indisponible";
+            } else {
+                stockError.classList.remove('show');
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = '<i class="fas fa-cart-plus me-2"></i> Ajouter au panier';
+                // Set max
+                if(type !== 'PDF') qtyInput.setAttribute('max', stock); 
+            }
+        }
+
+        radios.forEach(r => r.addEventListener('change', updateState));
+        
+        // Init
+        updateState();
+    });
+</script>

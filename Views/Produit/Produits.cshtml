@@ -1,0 +1,148 @@
+﻿@model IEnumerable<ECommerceProject.Models.Produit>
+
+@{
+    ViewData["Title"] = "Catalogue";
+    var categories = ViewBag.Categories as IEnumerable<ECommerceProject.Models.Categorie>;
+    int selectedCategorie = ViewBag.SelectedCategorie ?? 0;
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+}
+
+<div class="container py-5">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 mb-5 mb-lg-0">
+            <div class="sticky-top" style="top: 100px;">
+                <div class="card border-0 shadow-sm p-4">
+                    <h5 class="fw-bold mb-4">Filtrer par</h5>
+                    
+                    <!-- Search -->
+                    <form asp-action="Search" asp-controller="Produit" method="post" class="mb-4">
+                        <div class="input-group">
+                            <input type="text" name="searchTerm" class="form-control" placeholder="Rechercher..." value="@ViewBag.SearchTerm">
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </form>
+
+                    <!-- Categories -->
+                    <h6 class="fw-bold text-uppercase small text-muted mb-3 ls-1">Catégories</h6>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="@Url.Action("Produits", "Produit")" 
+                           class="text-decoration-none @(selectedCategorie == 0 ? "fw-bold text-primary" : "text-main")">
+                            Tous les produits
+                        </a>
+                        @if (categories != null)
+                        {
+                            foreach (var cat in categories)
+                            {
+                                <a href="@Url.Action("Produits", "Produit", new { categorieId = cat.IdCategorie })" 
+                                   class="text-decoration-none @(selectedCategorie == cat.IdCategorie ? "fw-bold text-primary" : "text-main")">
+                                    @cat.NomCategorie
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Catalogue</h2>
+                <span class="text-muted">@Model.Count() résultats affichés</span>
+            </div>
+
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card h-100 product-card border-0 shadow-sm">
+                            <div class="position-relative overflow-hidden">
+                                <!-- Badge Type -->
+                                @{
+                                    var hasPdf = item.Formats.Any(f => f.TypeFormat == "PDF");
+                                    var hasPhysique = item.Formats.Any(f => f.TypeFormat != "PDF");
+                                }
+                                <span class="position-absolute top-0 start-0 m-3 d-flex flex-column gap-1">
+                                    @if(hasPdf) { <span class="badge bg-danger rounded-pill shadow-sm"><i class="fas fa-file-pdf me-1"></i>PDF</span> }
+                                    @if(hasPhysique) { <span class="badge bg-success rounded-pill shadow-sm"><i class="fas fa-book me-1"></i>Livre</span> }
+                                </span>
+                                
+                                <img src="~/images/@item.ImageURL" class="product-card-img card-img-top" alt="@item.NomProduit" 
+                                     onerror="this.src='https://placehold.co/400x600?text=No+Image';">
+                                
+                                <!-- Hover Actions (Optional) -->
+                                <div class="product-actions position-absolute bottom-0 start-0 w-100 p-3 bg-glass d-flex justify-content-center gap-2 transform-translate-y-100 transition-all opacity-0">
+                                    <a asp-action="Details" asp-route-id="@item.IdProduit" class="btn btn-sm btn-light rounded-circle shadow-sm" title="Voir détails">
+                                        <i class="fas fa-eye text-primary"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="mb-2">
+                                    <small class="text-muted text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                                        @(item.Categorie?.NomCategorie ?? "Divers")
+                                    </small>
+                                </div>
+                                <h5 class="card-title fw-bold mb-2">
+                                    <a asp-action="Details" asp-route-id="@item.IdProduit" class="text-decoration-none text-dark stretched-link">
+                                        @item.NomProduit
+                                    </a>
+                                </h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">
+                                    @{ string desc = item.DescriptionProduit ?? ""; }
+                                    @(desc.Length > 80 ? desc.Substring(0, 80) + "..." : desc)
+                                </p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                                    <span class="fs-5 fw-bold text-primary">@item.PrixProduit.ToString("F2") €</span>
+                                    
+                                    <a href="@Url.Action("Details", "Produit", new { id = item.IdProduit })" class="btn btn-primary btn-sm rounded-circle" style="width: 40px; height: 40px; padding: 0;">
+                                         <i class="fas fa-plus"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Pagination -->
+            @if (totalPages > 1)
+            {
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                            <a class="page-link border-0 rounded-circle mx-1 d-flex align-items-center justify-content-center" 
+                               href="@Url.Action("Produits", new { page = currentPage - 1, categorieId = selectedCategorie })"
+                               style="width: 40px; height: 40px;">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        
+                        @for (int i = 1; i <= totalPages; i++)
+                        {
+                            <li class="page-item @(i == currentPage ? "active" : "")">
+                                <a class="page-link border-0 rounded-circle mx-1 d-flex align-items-center justify-content-center @(i == currentPage ? "bg-primary text-white shadow" : "bg-light text-dark")" 
+                                   href="@Url.Action("Produits", new { page = i, categorieId = selectedCategorie })"
+                                   style="width: 40px; height: 40px;">
+                                    @i
+                                </a>
+                            </li>
+                        }
+
+                        <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                            <a class="page-link border-0 rounded-circle mx-1 d-flex align-items-center justify-content-center" 
+                               href="@Url.Action("Produits", new { page = currentPage + 1, categorieId = selectedCategorie })"
+                               style="width: 40px; height: 40px;">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</div>

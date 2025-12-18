@@ -1,0 +1,112 @@
+﻿@model ECommerceProject.Models.Adresse
+
+@{
+    ViewData["Title"] = "Validation de la commande";
+    bool isPdfOnly = ViewBag.IsPdfOnly ?? false;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Progress Steps -->
+            <div class="d-flex justify-content-between mb-5 position-relative">
+                <div class="position-absolute top-50 start-0 w-100 translate-middle-y bg-light" style="height: 2px; z-index: 0;"></div>
+                <div class="d-flex flex-column align-items-center position-relative z-1">
+                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <small class="fw-bold mt-2 text-success">Panier</small>
+                </div>
+                <div class="d-flex flex-column align-items-center position-relative z-1">
+                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow-lg" style="width: 40px; height: 40px;">
+                        2
+                    </div>
+                    <small class="fw-bold mt-2 text-primary">Validation</small>
+                </div>
+                <div class="d-flex flex-column align-items-center position-relative z-1">
+                    <div class="rounded-circle bg-light text-muted d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;">
+                        3
+                    </div>
+                    <small class="fw-bold mt-2 text-muted">Confirmation</small>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg overflow-hidden">
+                <div class="card-header bg-white p-4 border-bottom">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="fas fa-credit-card me-2 text-primary"></i>
+                        Validation de la commande
+                    </h4>
+                </div>
+                
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                        @if (isPdfOnly)
+                        {
+                            <div class="alert alert-info border-0 shadow-sm mb-4">
+                                <div class="d-flex">
+                                    <i class="fas fa-info-circle fa-2x me-3 text-info"></i>
+                                    <div>
+                                        <h5 class="alert-heading fw-bold">Commande 100% Numérique</h5>
+                                        <p class="mb-0">Votre panier ne contient que des livres numériques. Aucune adresse de livraison n'est requise. Accès immédiat après validation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <h5 class="fw-bold mb-4">Adresse de livraison</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input asp-for="Rue" class="form-control" placeholder="123 rue Exemple" />
+                                        <label asp-for="Rue">Adresse (Rue, Numéro)</label>
+                                        <span asp-validation-for="Rue" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input asp-for="Ville" class="form-control" placeholder="Ville" />
+                                        <label asp-for="Ville">Ville</label>
+                                        <span asp-validation-for="Ville" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input asp-for="CodePostal" class="form-control" placeholder="Code Postal" />
+                                        <label asp-for="CodePostal">Code Postal</label>
+                                        <span asp-validation-for="CodePostal" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input asp-for="Pays" class="form-control" placeholder="Pays" value="Tunisie" />
+                                        <label asp-for="Pays">Pays</label>
+                                        <span asp-validation-for="Pays" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-controller="Panier" asp-action="Index" class="text-decoration-none text-muted">
+                                <i class="fas fa-arrow-left me-1"></i> Retour au panier
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg px-5 shadow-lg">
+                                Confirmer la commande <i class="fas fa-check ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

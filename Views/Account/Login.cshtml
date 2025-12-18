@@ -1,0 +1,57 @@
+﻿@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Connexion";
+    ViewData["HideFooter"] = true;
+}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 p-4">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-primary">Bon retour!</h2>
+                    <p class="text-muted">Connectez-vous pour accéder à votre bibliothèque.</p>
+                </div>
+
+                <form asp-action="Login" method="post">
+                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ContainsKey(string.Empty) && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                    {
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    }
+                    
+                    <div class="form-floating mb-3">
+                        <input asp-for="Email" type="email" class="form-control" placeholder="nom@exemple.com" />
+                        <label asp-for="Email">Adresse Email</label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="MotDePasse" type="password" class="form-control" placeholder="Mot de passe" />
+                        <label asp-for="MotDePasse">Mot de passe</label>
+                        <span asp-validation-for="MotDePasse" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input asp-for="Souvenir" type="checkbox" class="form-check-input" />
+                            <label asp-for="Souvenir" class="form-check-label">Se souvenir de moi</label>
+                        </div>
+                        <a href="#" class="text-muted small text-decoration-none">Mot de passe oublié?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
+                        <i class="fas fa-sign-in-alt me-2"></i> Se connecter
+                    </button>
+                </form>
+
+                <hr class="my-4 text-muted opacity-25" />
+
+                <p class="text-center mb-0">
+                    Pas encore de compte?
+                    <a asp-action="Register" class="text-primary fw-bold text-decoration-none">S'inscrire gratuitement</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

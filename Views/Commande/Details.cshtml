@@ -1,0 +1,71 @@
+﻿@model ECommerceProject.Models.Commande
+
+@{
+    ViewData["Title"] = "Confirmation Commande";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            
+            <div class="mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle shadow-lg" 
+                     style="width: 80px; height: 80px;">
+                    <i class="fas fa-check fa-3x"></i>
+                </div>
+            </div>
+
+            <h2 class="display-6 fw-bold mb-3">Merci pour votre commande !</h2>
+            <p class="lead text-muted mb-5">
+                Votre commande <span class="fw-bold text-dark">#@Model.NumeroCommande</span> a été enregistrée avec succès.
+            </p>
+
+            <div class="card border-0 shadow-sm text-start mb-5">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold border-bottom pb-2 mb-3">Récapitulatif</h5>
+                    <div class="row mb-3">
+                        <div class="col-6 text-muted">Date :</div>
+                        <div class="col-6 fw-bold text-end">@Model.DateCommande.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6 text-muted">Statut :</div>
+                        <div class="col-6 text-end">
+                            <span class="badge bg-warning text-dark">@Model.StatutCommande</span>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6 text-muted">Total Payé :</div>
+                        <div class="col-6 fw-bold text-end fs-5 text-primary">@Model.PrixTotal.ToString("C")</div>
+                    </div>
+                    
+                    @if(Model.Adresse != null)
+                    {
+                        <div class="alert alert-light border mt-3 mb-0">
+                            <strong><i class="fas fa-map-marker-alt text-danger me-2"></i> Livraison à :</strong><br>
+                            @Model.Adresse.Rue<br>
+                            @Model.Adresse.CodePostal @Model.Adresse.Ville<br>
+                            @Model.Adresse.Pays
+                        </div>
+                    }
+                    else
+                    {
+                         <div class="alert alert-light border mt-3 mb-0">
+                            <strong><i class="fas fa-cloud-download-alt text-primary me-2"></i> Livraison Numérique</strong><br>
+                            Vos produits PDF seront disponibles dans votre profil après validation.
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-controller="Home" asp-action="Home" class="btn btn-outline-primary px-4">
+                    Retour à l'accueil
+                </a>
+                <a asp-controller="Account" asp-action="Profile" class="btn btn-primary px-4 shadow">
+                    Voir mes commandes
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

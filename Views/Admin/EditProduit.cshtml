@@ -1,0 +1,160 @@
+﻿@model ECommerceProject.Models.Produit
+
+@{
+    ViewData["Title"] = "Éditer Produit: " + Model.NomProduit;
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        <a href="@Url.Action("ListeProduits")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i> Retour
+        </a>
+    </div>
+
+    <div class="row">
+        <!-- Main Product Info -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Informations Générales</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="EditProduit" asp-route-id="@Model.IdProduit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <input type="hidden" asp-for="IdProduit" />
+
+                        <div class="mb-3">
+                            <label asp-for="NomProduit" class="form-label fw-bold">Nom du Livre</label>
+                            <input asp-for="NomProduit" class="form-control" />
+                            <span asp-validation-for="NomProduit" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                             <label asp-for="IdCategorie" class="form-label fw-bold">Catégorie</label>
+                            <select asp-for="IdCategorie" class="form-control" asp-items="ViewBag.Categories"></select>
+                            <span asp-validation-for="IdCategorie" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PrixProduit" class="form-label fw-bold">Prix de Base (€)</label>
+                            <input asp-for="PrixProduit" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="PrixProduit" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DescriptionProduit" class="form-label fw-bold">Description</label>
+                            <textarea asp-for="DescriptionProduit" class="form-control" rows="4"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ImageURL" class="form-label fw-bold">Nom Image (ex: livre.jpg)</label>
+                            <input asp-for="ImageURL" class="form-control" />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i> Mettre à jour Infos
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formats Management -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Formats Disponibles</h5>
+                </div>
+                <div class="card-body">
+                    <!-- List Existing Formats -->
+                    @if (Model.Formats != null && Model.Formats.Any())
+                    {
+                        <div class="list-group mb-4">
+                        @foreach (var fmt in Model.Formats)
+                        {
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold">
+                                        <i class="fas @(fmt.TypeFormat == "PDF" ? "fa-file-pdf text-danger" : "fa-book text-primary") me-2"></i>
+                                        @fmt.TypeFormat
+                                    </div>
+                                    <div class="small text-muted">
+                                        Stock: @(fmt.TypeFormat=="PDF" ? "Illimité" : fmt.Stock.ToString()) | Supplément: +@fmt.PrixSupplementaire€
+                                    </div>
+                                </div>
+                                <form asp-action="DeleteFormat" method="post" onsubmit="return confirm('Supprimer ce format?');">
+                                    <input type="hidden" name="id" value="@fmt.IdFormat" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center py-3">Aucun format défini.</p>
+                    }
+
+                    <hr />
+
+                    <!-- Add New Format -->
+                    <h6 class="fw-bold mb-3">Ajouter un Format</h6>
+                    <form asp-action="AddFormat" asp-route-id="@Model.IdProduit" method="post" enctype="multipart/form-data">
+                        
+                        <div class="row g-2 mb-2">
+                             <div class="col-md-6">
+                                <label class="small text-muted">Type</label>
+                                <select name="type" class="form-select form-select-sm" id="formatTypeSelect">
+                                    <option value="Physique">Livre Papier</option>
+                                    <option value="PDF">E-Book (PDF)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-muted">Prix Supplémentaire (€)</label>
+                                <input type="number" name="prixSupp" class="form-control form-control-sm" value="0" step="0.01" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3" id="stockField">
+                             <label class="small text-muted">Stock Initial</label>
+                             <input type="number" name="stock" class="form-control form-control-sm" value="10" />
+                        </div>
+
+                        <div class="mb-3 collapse" id="pdfField">
+                             <label class="small text-muted">Fichier PDF</label>
+                             <input type="file" name="pdf" class="form-control form-control-sm" accept=".pdf" />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-sm">
+                                <i class="fas fa-plus me-2"></i> Ajouter Format
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('formatTypeSelect').addEventListener('change', function() {
+        var val = this.value;
+        var pdfField = document.getElementById('pdfField');
+        var stockField = document.getElementById('stockField');
+
+        if(val === 'PDF') {
+            pdfField.classList.add('show');
+            stockField.classList.add('d-none');
+        } else {
+            pdfField.classList.remove('show');
+            stockField.classList.remove('d-none');
+        }
+    });
+</script>
